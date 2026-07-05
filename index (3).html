@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LifeBank – BOD Performance Evaluation 2025</title>
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg0:#060d1a;--bg1:#0a1424;--bg2:#0d1929;--bg3:#111f35;
+  --border:#1e293b;--border2:#1e3a5f;
+  --text1:#f1f5f9;--text2:#e2e8f0;--text3:#94a3b8;--text4:#64748b;--text5:#475569;
+  --blue:#4f8ef7;
+  --green:#2d9e5f;--green-bg:#1a6b3c22;--green-border:#1a6b3c44;
+  --yellow:#e9a825;--yellow-bg:#e9a82522;--yellow-border:#e9a82544;
+  --red:#b93232;--red-bg:#b9323222;--red-border:#b9323244;
+  --radius:8px;--radius-lg:12px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:var(--bg0);color:var(--text2);min-height:100vh;font-size:13px;line-height:1.5;}
+
+/* ── HEADER ──────────────────────────────────────────────────────────────── */
+.header{background:linear-gradient(135deg,#0a1628 0%,#0f2040 100%);border-bottom:1px solid var(--border2);padding:22px 28px 0;position:sticky;top:0;z-index:100;}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
+.brand{font-size:10px;color:var(--blue);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:3px;}
+.header h1{font-size:19px;font-weight:800;color:var(--text1);letter-spacing:-0.3px;}
+.header-sub{font-size:11px;color:var(--text4);margin-top:2px;}
+.overall-pill{background:var(--green-bg);border:1px solid var(--green-border);border-radius:10px;padding:8px 16px;text-align:right;min-width:130px;}
+.overall-pill .op-label{font-size:9px;color:var(--text4);letter-spacing:1.5px;text-transform:uppercase;}
+.overall-pill .op-score{font-size:24px;font-weight:900;line-height:1.1;}
+.overall-pill .op-level{font-size:10px;font-weight:600;}
+
+/* ── TABS ────────────────────────────────────────────────────────────────── */
+.tabs{display:flex;gap:2px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{padding:8px 16px;border-radius:6px 6px 0 0;border:none;background:transparent;color:var(--text4);font-weight:500;font-size:12px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.15s;white-space:nowrap;font-family:inherit;}
+.tab:hover{color:var(--text3);}
+.tab.active{background:var(--bg0);color:var(--text2);font-weight:700;border-bottom:2px solid var(--blue);}
+
+/* ── BODY ────────────────────────────────────────────────────────────────── */
+.body{padding:20px 24px;max-width:1080px;margin:0 auto;}
+
+/* ── SECTION LABEL ───────────────────────────────────────────────────────── */
+.sec-label{font-size:9px;color:var(--blue);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;margin-top:22px;}
+.sec-label:first-child{margin-top:0;}
+
+/* ── STAT CARDS GRID ─────────────────────────────────────────────────────── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:4px;}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;transition:border-color 0.2s;}
+.stat-card .sc-cat{font-size:9px;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;}
+.stat-card .sc-score{font-size:22px;font-weight:800;line-height:1;margin-bottom:3px;}
+.stat-card .sc-level{font-size:10px;margin-bottom:6px;}
+
+/* ── GAUGE ───────────────────────────────────────────────────────────────── */
+.gauge{width:100%;background:var(--bg3);border-radius:99px;height:6px;overflow:hidden;}
+.gauge-fill{height:100%;border-radius:99px;transition:width 0.5s ease;}
+
+/* ── CARD ────────────────────────────────────────────────────────────────── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:10px;}
+.card-head{background:var(--bg3);padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}
+.card-head-left{display:flex;flex-direction:column;gap:2px;}
+.card-head-title{font-size:12px;font-weight:700;color:var(--text1);}
+.card-head-sub{font-size:10px;color:var(--text5);}
+.card-body{padding:14px 16px;}
+
+/* ── TABLE ───────────────────────────────────────────────────────────────── */
+.data-table{width:100%;border-collapse:collapse;font-size:11px;}
+.data-table th{text-align:left;padding:7px 10px;color:var(--text5);font-weight:600;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;}
+.data-table th.c{text-align:center;}
+.data-table td{padding:8px 10px;border-bottom:1px solid #1a2744;vertical-align:top;line-height:1.5;color:var(--text3);}
+.data-table td.c{text-align:center;vertical-align:middle;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr.row-low td{background:#b9323210;}
+.data-table tr.row-mid td{background:#e9a82510;}
+.data-table tr.row-high td{background:#1a6b3c10;}
+.data-table tr.row-total td{font-weight:700;color:var(--text1);border-top:1px solid var(--border2);background:var(--bg1);}
+.data-table .ind-num{color:var(--text5);white-space:nowrap;width:28px;font-weight:600;}
+
+/* ── BADGES ──────────────────────────────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;border-radius:5px;padding:2px 8px;font-size:10px;font-weight:700;border:1px solid transparent;white-space:nowrap;}
+.badge-ex{background:var(--green-bg);color:var(--green);border-color:var(--green-border);}
+.badge-sa{background:var(--yellow-bg);color:var(--yellow);border-color:var(--yellow-border);}
+.badge-be{background:var(--red-bg);color:var(--red);border-color:var(--red-border);}
+.badge-na{background:#33415522;color:var(--text4);border-color:#33415544;}
+.badge-blue{background:#1a3a5c;color:var(--blue);border-color:#1e3a5f;}
+
+/* ── TYPE BADGE ──────────────────────────────────────────────────────────── */
+.type-tag{border-radius:4px;padding:1px 7px;font-size:10px;font-weight:700;}
+
+/* ── MEMBER PILLS ────────────────────────────────────────────────────────── */
+.pill-grid{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.mpill{background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;cursor:pointer;text-align:left;transition:all 0.15s;min-width:118px;}
+.mpill:hover{border-color:var(--blue);}
+.mpill.active{background:var(--bg3);border-color:var(--blue);}
+.mpill-name{font-size:11px;font-weight:700;color:var(--text3);}
+.mpill.active .mpill-name{color:var(--text1);}
+.mpill-role{font-size:9px;color:var(--text5);margin-top:1px;}
+.mpill-score{font-size:10px;font-weight:700;margin-top:3px;}
+
+/* ── MEMBER HEADER ───────────────────────────────────────────────────────── */
+.member-hdr{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.mhdr-name{font-size:16px;font-weight:800;color:var(--text1);}
+.mhdr-meta{font-size:11px;color:var(--text4);margin-top:3px;display:flex;align-items:center;gap:6px;}
+.mhdr-score{text-align:right;}
+.mhdr-num{font-size:26px;font-weight:900;line-height:1;}
+.mhdr-level{font-size:11px;font-weight:600;margin-top:1px;}
+
+/* ── COMPUTATION BOX ─────────────────────────────────────────────────────── */
+.comp-box{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:12px 16px;margin-bottom:12px;}
+.comp-title{font-size:9px;color:var(--blue);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.comp-parts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;}
+.comp-part{background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:5px 10px;text-align:center;}
+.comp-part-label{font-size:9px;color:var(--text4);}
+.comp-part-val{font-size:14px;font-weight:700;}
+.comp-op{font-size:13px;color:var(--text5);}
+.comp-result{background:var(--bg1);border-radius:6px;padding:5px 10px;text-align:center;}
+.comp-result-label{font-size:9px;color:var(--text4);}
+.comp-result-val{font-size:14px;font-weight:700;}
+
+/* ── INSIGHT BOXES ───────────────────────────────────────────────────────── */
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.insight-box{background:var(--bg2);border-radius:10px;padding:14px 16px;}
+.insight-title{font-size:10px;font-weight:700;margin-bottom:8px;}
+.insight-item{font-size:11px;color:var(--text3);margin-bottom:5px;display:flex;gap:6px;align-items:flex-start;}
+
+/* ── TRAINING TAG ────────────────────────────────────────────────────────── */
+.t-tag{display:inline-block;background:#1a3a5c;color:var(--blue);border-radius:4px;padding:3px 8px;font-size:10px;margin:2px;}
+
+/* ── SUMMARY MEMBER CARD ─────────────────────────────────────────────────── */
+.sm-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:8px;}
+.sm-head{background:var(--bg3);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);}
+.sm-body{padding:10px 16px;}
+.sm-scores{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.sm-score-box{background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:5px 10px;min-width:82px;}
+.sm-score-id{font-size:9px;color:var(--blue);font-weight:700;}
+.sm-score-dim{font-size:9px;color:var(--text5);margin-bottom:2px;}
+.sm-score-val{font-size:14px;font-weight:800;}
+
+/* ── SCALE ───────────────────────────────────────────────────────────────── */
+.scale-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;}
+.scale-item{display:flex;align-items:center;gap:6px;}
+.scale-dot{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;flex-shrink:0;}
+
+/* ── BUTTONS ─────────────────────────────────────────────────────────────── */
+.btn{background:var(--blue);color:#fff;border:none;border-radius:var(--radius);padding:9px 20px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;transition:opacity 0.15s;}
+.btn:hover{opacity:0.9;}
+.btn-outline{background:transparent;color:var(--text4);border:1px solid var(--border);border-radius:var(--radius);padding:9px 18px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit;}
+
+/* ── PROGRESS BAR (training) ─────────────────────────────────────────────── */
+.progress-wrap{background:var(--bg3);border-radius:99px;height:5px;margin-top:6px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:99px;background:var(--blue);}
+
+/* ── PRINT ───────────────────────────────────────────────────────────────── */
+@media print{
+  .header{position:static;}
+  .tabs,.btn,.btn-outline,.pill-grid{display:none!important;}
+  #tab-board,#tab-members,#tab-training{display:none!important;}
+  #tab-summary{display:block!important;}
+}
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media(max-width:640px){
+  .body{padding:12px 14px;}
+  .header{padding:14px 16px 0;}
+  .stat-grid{grid-template-columns:repeat(2,1fr);}
+  .insight-grid{grid-template-columns:1fr;}
+  .comp-parts{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">LifeBank – A Rural Bank &nbsp;·&nbsp; BSP-Supervised</div>
+      <h1>Board of Directors Performance Evaluation</h1>
+      <div class="header-sub">Performance Year 2025 &nbsp;·&nbsp; Annual Assessment Report</div>
+    </div>
+    <div class="overall-pill">
+      <div class="op-label">Board Overall</div>
+      <div class="op-score" style="color:var(--yellow);">2.44</div>
+      <div class="op-level" style="color:var(--yellow);">Satisfactory</div>
+      <!-- Board Effectiveness overall from file -->
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('board')">Board Effectiveness</button>
+    <button class="tab" onclick="showTab('members')">Individual Directors</button>
+    <button class="tab" onclick="showTab('committees')">Committees & Meetings</button>
+    <button class="tab" onclick="showTab('training')">Suggested Trainings</button>
+    <button class="tab" onclick="showTab('summary')">Full Report</button>
+  </nav>
+</header>
+
+<main class="body">
+
+<!-- ══ TAB: BOARD EFFECTIVENESS ════════════════════════════════════════════ -->
+<div id="tab-board">
+
+  <div class="sec-label">Board Effectiveness – Category Scores</div>
+  <div class="stat-grid" id="cat-cards"></div>
+
+  <div class="insight-grid" style="margin-top:12px;margin-bottom:4px;">
+    <div class="insight-box" style="border:1px solid var(--green-border);">
+      <div class="insight-title" style="color:var(--green);">✅ Strengths (≥ 2.70 — Exemplary)</div>
+      <div id="strengths-list"></div>
+    </div>
+    <div class="insight-box" style="border:1px solid var(--red-border);">
+      <div class="insight-title" style="color:var(--red);">⚠️ Areas for Improvement (≤ 2.30)</div>
+      <div id="improve-list"></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Section 1 – Statement of Roles, Duties & Responsibilities of a Director</div>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead><tr><th class="ind-num">#</th><th>Indicator (exact from file)</th><th class="c" style="width:80px;">Board Avg</th><th class="c" style="width:100px;">Level</th></tr></thead>
+        <tbody id="s1-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Section 2 – Contribution to Interaction & Quality of Input</div>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead><tr><th class="ind-num">#</th><th>Indicator (exact from file)</th><th class="c" style="width:80px;">Board Avg</th><th class="c" style="width:100px;">Level</th></tr></thead>
+        <tbody id="s2-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4px;">
+    <div class="card-body" style="display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;">
+      <div style="font-size:10px;color:var(--text5);font-weight:700;letter-spacing:1px;text-transform:uppercase;width:100%;margin-bottom:2px;">Rating Scale</div>
+      <div class="scale-item"><div class="scale-dot" style="background:var(--green);">3</div><span style="font-size:11px;color:var(--text4);">Exemplary &nbsp;(2.70 – 3.00)</span></div>
+      <div class="scale-item"><div class="scale-dot" style="background:var(--yellow);">2</div><span style="font-size:11px;color:var(--text4);">Satisfactory &nbsp;(2.00 – 2.69)</span></div>
+      <div class="scale-item"><div class="scale-dot" style="background:var(--red);">1</div><span style="font-size:11px;color:var(--text4);">Below Expectation &nbsp;(&lt; 2.00)</span></div>
+    </div>
+  </div>
+
+</div><!-- /tab-board -->
+
+<!-- ══ TAB: INDIVIDUAL DIRECTORS ═══════════════════════════════════════════ -->
+<div id="tab-members" style="display:none;">
+  <div class="pill-grid" id="member-pills"></div>
+  <div id="member-detail"></div>
+</div>
+
+<!-- ══ TAB: COMMITTEES & MEETINGS ══════════════════════════════════════════ -->
+<div id="tab-committees" style="display:none;">
+
+  <div class="sec-label">Board & Management Committees</div>
+  <p style="font-size:11px;color:var(--text5);margin-bottom:12px;">
+    Rated only by directors who are members of the respective committee. Blank = not a member.
+  </p>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Committee</th>
+            <th class="c">Avg</th>
+            <th class="c">Level</th>
+            <th>Members Who Rated</th>
+          </tr>
+        </thead>
+        <tbody id="comm-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Committee Scores – Director View</div>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Director</th>
+            <th class="c">Audit</th>
+            <th class="c">Remun.</th>
+            <th class="c">Sustain.</th>
+            <th class="c">BizTrans.</th>
+            <th class="c">Ops</th>
+            <th class="c">CapStruct.</th>
+            <th class="c">Credit</th>
+            <th class="c">RPT</th>
+          </tr>
+        </thead>
+        <tbody id="comm-matrix"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Meetings</div>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead><tr><th class="ind-num">#</th><th>Indicator (exact from file)</th><th class="c" style="width:80px;">Board Avg</th><th class="c" style="width:100px;">Level</th></tr></thead>
+        <tbody id="meet-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">President's Assessment of Board (Section 4 – President Only)</div>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead><tr><th class="ind-num">#</th><th>Indicator (exact from file)</th><th class="c" style="width:80px;">Rating</th><th class="c" style="width:100px;">Level</th></tr></thead>
+        <tbody id="pres-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /tab-committees -->
+
+<!-- ══ TAB: SUGGESTED TRAININGS ════════════════════════════════════════════ -->
+<div id="tab-training" style="display:none;">
+  <div class="sec-label">Suggested Training Areas – Board-wide Frequency</div>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Training Area</th><th class="c" style="width:80px;">No. of Directors</th><th style="width:220px;">Coverage</th><th>Directors</th></tr></thead>
+        <tbody id="training-summary"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Suggested Trainings per Director</div>
+  <div id="training-per-member"></div>
+</div>
+
+<!-- ══ TAB: FULL REPORT ════════════════════════════════════════════════════ -->
+<div id="tab-summary" style="display:none;">
+
+  <div class="card" style="background:linear-gradient(135deg,#0a1628,#0f2040);border-color:var(--border2);">
+    <div class="card-body">
+      <div class="sec-label" style="margin-top:0;">Board of Directors · 2025 Overall Performance</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px;">
+        <div style="font-size:40px;font-weight:900;color:var(--yellow);line-height:1;">2.44</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--yellow);">Satisfactory</div>
+          <div style="font-size:11px;color:var(--text5);">out of 3.00</div>
+        </div>
+      </div>
+      <div class="gauge"><div class="gauge-fill" style="width:81.3%;background:var(--yellow);"></div></div>
+      <div class="stat-grid" style="margin-top:14px;" id="sum-cat-cards"></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Individual Director Results</div>
+  <div id="sum-members"></div>
+
+  <div class="sec-label">Comments & Recommendations</div>
+  <div class="card">
+    <div class="card-body">
+      <table class="data-table">
+        <thead><tr><th>Director</th><th>Individual Comments</th><th>Board Effectiveness Recommendations</th></tr></thead>
+        <tbody id="sum-comments"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:4px;">
+    <div class="card-body" style="display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;">
+      <div style="font-size:10px;color:var(--text5);font-weight:700;letter-spacing:1px;text-transform:uppercase;width:100%;margin-bottom:2px;">Rating Scale</div>
+      <div class="scale-item"><div class="scale-dot" style="background:var(--green);">3</div><span style="font-size:11px;color:var(--text4);">Exemplary (2.70–3.00)</span></div>
+      <div class="scale-item"><div class="scale-dot" style="background:var(--yellow);">2</div><span style="font-size:11px;color:var(--text4);">Satisfactory (2.00–2.69)</span></div>
+      <div class="scale-item"><div class="scale-dot" style="background:var(--red);">1</div><span style="font-size:11px;color:var(--text4);">Below Expectation (&lt;2.00)</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:8px;">
+    <button class="btn" onclick="window.print()">🖨 Print / Export PDF</button>
+  </div>
+
+</div><!-- /tab-summary -->
+
+</main>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════════════
+// DATA — exact from Excel file, verified against file-stated averages
+// ══════════════════════════════════════════════════════════════════════════════
+const MEMBERS = [
+  {name:"Rosario Perlas",           role:"President",            type:"Executive"},
+  {name:"Vincent Perlas",           role:"Director",             type:"Non-Executive"},
+  {name:"Miguel Perlas",            role:"Chairman",             type:"Non-Executive"},
+  {name:"Hermie Barbasa",           role:"Director",             type:"Non-Executive"},
+  {name:"Mikka Ella Perlas-Rivera", role:"Director",             type:"Non-Executive"},
+  {name:"Carlo Perlas",             role:"Director",             type:"Non-Executive"},
+  {name:"John Aloysius Bernas",     role:"Independent Director", type:"Independent"},
+  {name:"Clea Amenamen",            role:"Independent Director", type:"Independent"},
+  {name:"Joselita Perlas",          role:"Director",             type:"Non-Executive"},
+  {name:"Hermenegildo Jesus Perlas",role:"Director",             type:"Non-Executive"},
+];
+
+// Section 1 — 9 indicators, rows=indicators, cols=members
+const S1_IND = [
+  "i. Shall have a clear understanding of his duties and responsibilities as well as his role in promoting good governance.",
+  "ii. Conduct fair business transactions with the bank; ensure that personal interest does not result in a conflict of interest with respect to Board decisions.",
+  "iii. Act honestly and in good faith, with loyalty and in the best interest of the institution, its stockholders, (regardless of the amount of their shareholdings), and other stakeholders such as depositors, investors, borrowers, other clients and the general public.",
+  "iv. Devote time and attention necessary to properly discharge one's duties and responsibilities.",
+  "v. Act with judiciously.",
+  "vi. Contribute significantly to the decision-making process of the board.",
+  "vii. Exercise independent judgment.",
+  "viii. Have a working knowledge of the statutory and regulatory requirements affecting the bank.",
+  "ix. Observe confidentiality",
+];
+const S1_R = [
+  [3,3,2,2,3,3,3,3,3,3],
+  [3,3,3,3,3,2,2,3,3,3],
+  [3,3,3,3,3,3,3,3,3,3],
+  [3,2,2,2,3,2,3,3,3,2],
+  [3,3,3,3,3,3,3,3,3,3],
+  [2,3,3,1,2,3,3,3,3,2],
+  [3,3,3,2,3,3,3,3,3,3],
+  [3,3,2,2,2,2,3,2,3,2],
+  [3,3,3,3,3,3,3,3,3,3],
+];
+
+// Section 2 — 14 indicators (0 = blank, not answered)
+const S2_IND = [
+  "i. Share information or insights, by ensuring that individual contributions are informed, relevant and up-to-date via: requests for information as and when required; and having an understanding of the legal, accounting and regulatory implications and requirements surrounding the company and banking industry.",
+  "ii. Take strong constructive stands at Board or Committee Meetings where necessary.",
+  "iii. Encourage meetings to focus on the agenda and on accomplishing the objectives set.",
+  "iv. Confront conflicts and participate in finding a resolution.",
+  "v. Motivate others to get things done, is decisive and action-oriented.",
+  "vi. Apply analytical and conceptual skills to the decision-making process.",
+  "vii. Demonstrate high level of financial literacy.",
+  "viii. Advise on strategic business insights / directions in view of the impending changes in laws and regulations that could have a major impact on the Bank's business and growth.",
+  "ix. Able to leverage on corporate, stakeholder and business connections and relationships to promote the interests of the Bank.",
+  "x. Advise on Corporate Governance matters, best practices to assist the Bank.",
+  "xi. Strike a balance between business and risk drivers, with the ability to identify and assess the company's principal risks and controls.",
+  "xii. Assess and link short-term issues to the long-term strategy.",
+  "xiii. Demonstrate high ethical standard and integrity and is willing to act on and remain accountable for Boardroom decisions.",
+  "xiv. Demonstrate high degree of mutual respect and trust among Board members.",
+];
+const S2_R = [
+  [3,2,3,2,2,2,3,3,3,2],
+  [3,3,3,2,2,3,3,3,3,3],
+  [2,2,3,0,3,3,3,3,3,2],
+  [3,3,3,1,2,3,3,3,3,2],
+  [3,2,3,2,2,3,3,3,3,2],
+  [3,3,3,2,3,3,3,3,3,3],
+  [2,2,3,2,2,2,3,3,2,2],
+  [2,2,3,0,2,2,2,2,3,2],
+  [3,2,3,2,3,2,3,2,2,2],
+  [3,3,3,0,2,3,3,2,2,2],
+  [3,3,3,0,3,2,2,2,2,3],
+  [2,2,3,2,3,3,3,2,3,2],
+  [3,0,3,3,3,3,3,3,3,3],
+  [3,3,3,3,3,3,3,3,3,3],
+];
+
+// Section 3 — Independent Directors only
+const S3_IND = [
+  "i. Scrutinize the performance of Management against agreed objectives and monitor the reporting of performance.",
+  "ii. Take reasonable steps to satisfy him/herself that there are proper financial controls and system of risk management and internal compliance and that the controls are maintained and the systems robust.",
+];
+const S3_R = {6:[2,2], 7:[3,3]};
+
+// Section 4 — Chairman only
+const S4_IND = [
+  "i. Able to lead the Board effectively by encouraging contribution from all members.",
+  "ii. Ensure that meeting agenda focuses on strategic matters and key governance concerns.",
+  "iii. Ensure that dissenting views can be expressed and discussed within the decision-making process.",
+  "iv. Have a good working relationship with members and President.",
+  "v. Ensure that members of the board of directors receive accurate, timely, and relevant information.",
+  "vi. Ensure the conduct of proper orientation for first-time directors and provide training opportunities for all directors.",
+  "vii. Ensure conduct of performance evaluation of the board of directors at least once a year.",
+];
+const S4_R = {2:[3,2,3,3,3,3,3]};
+
+// Section 5 — President only (Board Effectiveness Section 4 in file)
+const S5_IND = [
+  "i. The division of responsibility between Management and the Board is appropriate and clear, and challenging.",
+  "ii. The Board provides wise counsel and clear direction.",
+  "iii. The Board engenders Management's trust and holds the Board information confidential.",
+  "iv. The Board members are well prepared for Board meetings.",
+];
+const S5_R = {0:[3,3,3,3]};
+
+// Board Effectiveness — [category, indicator_text, ratings[10], avg_from_file]
+const BOARD_EFF = [
+  ["Strategies & Plan","1.i.a. The Board develops and maintains an appropriate level of expertise as the Bank grows in size and complexity;",[2,3,3,2,2,2,1,2,3,2],2.20],
+  ["Strategies & Plan","1.ii.b. The Board focuses on strategic and long-term issues; spends adequate time to address them.",[2,3,3,2,2,2,2,2,3,2],2.30],
+  ["Strategies & Plan","1.ii.c. The Board reviews and approves the banks' strategy, corporate goals and objectives.",[3,3,3,3,3,2,3,3,3,3],2.90],
+  ["Performance Management","1.i.a. The Board has a good understanding of the performance of the Bank vis-à-vis its peers and the industry.",[2,2,3,2,3,3,1,2,3,2],2.30],
+  ["Performance Management","1.i.b. Reviews the outcome of Board's decisions and strategies and ensures that valuable lessons are identified and absorbed into the framework for making future decisions;",[2,2,3,2,3,1,2,2,3,3],2.30],
+  ["Risk Management","1.ii.a. Board assures adequacy of systems of risk management, compliance with Regulations, Policies and the Law, control, codes governing ethical business behavior, recognition of the rights and concerns of those who have an interest in, or who may be affected by the activities of LifeBank – A Rural Bank;",[2,3,3,3,3,2,2,3,3,2],2.60],
+  ["Risk Management","1.ii.b. The Board has a clear understanding of the significant business risks that the Bank faces in its banking activities, including credit, market, liquidity, operational, legal, regulatory & compliance, strategic, and reputational risks.",[2,2,2,3,3,1,2,2,3,2],2.20],
+  ["Risk Management","1.ii.c. The Board reviews, understands and approves the Bank's risk appetite and risk tolerance (i.e., the type and level/amount of risks the Bank is willing to take) in order to achieve its strategic objectives, as proposed by Management.",[2,3,3,3,3,2,2,3,3,3],2.70],
+  ["Leveraging Diversity","1.iii.a. Board provide opportunity for HOT (Honesty, Openness and Transparency) and inclusiveness in board meetings.",[3,3,3,3,3,1,1,3,3,3],2.60],
+  ["Leveraging Diversity","1.iii.b. Directors have sufficient access to Chairman and Management;",[3,3,2,3,3,3,3,3,3,3],2.90],
+  ["Leveraging Diversity","1.iii.c. Directors have direct access to the Corporate Secretary;",[3,3,2,3,3,3,2,2,3,2],2.60],
+  ["Leveraging Diversity","1.iii.d. Board effectively follows-up on issues raised in previous meetings;",[3,3,3,3,3,2,3,2,3,3],2.80],
+  ["Financial Reporting","1.v.a. Board satisfies itself, on a reasonable basis, that the financial statements and other financial disclosures of the Bank are fair and accurate.",[2,3,2,3,3,3,3,3,3,3],2.80],
+  ["Policies","1.vi.a. Board approves appropriate policies and conducts regular review thereof, including those:",[2,2,3,3,2,3,2,3,3,3],2.60],
+  ["Policies","1.vi.b. Corporate Governance whereby a culture that promotes ethical and responsible decision making, compliance with legal responsibilities, and transparency through effective and timely reporting is encouraged;",[2,3,3,3,3,2,2,2,3,3],2.60],
+  ["Policies","1.vi.c. Code of Conduct whereby the affairs and operations of the Bank are consistently conducted with a high degree of integrity;",[3,3,3,3,3,3,2,3,3,2],2.80],
+  ["Policies","1.vi.d. Corporate Responsibility (CR) whereby there is a good balance between value creation for all stakeholders and its responsibilities as corporate citizen;",[2,2,3,3,3,3,2,3,3,2],2.60],
+  ["HR Management","1.vii.a. Board ensures succession planning for Senior Management and President, and evaluation of President's performance are done well;",[2,2,2,2,3,1,1,2,3,2],2.00],
+  ["HR Management","1.vii.b. Board provides personnel with regular training opportunities as part of professional development program to enhance their competencies and stay abreast with developments;",[3,2,3,2,2,2,1,3,3,2],2.30],
+  ["HR Management","1.vii.c. Board regularly monitors adherence and performance of the management team and heads of control functions based on established policies and performance standards;",[2,2,3,2,3,2,2,3,3,2],2.40],
+  ["Effectiveness","1.viii.a. Board annually reviews its composition and plans for succession as necessary to ensure that the Board of Directors bring the range of skills and experience necessary to direct the Bank moving forward;",[2,2,2,2,3,1,1,2,3,2],2.00],
+  ["Remuneration","1.ix.a. Board satisfies itself on a reasonable basis, that the level and composition of senior executive remuneration is competitive and that the relationship between corporate and individual performance is well-balanced;",[2,3,3,2,2,1,1,2,3,2],2.10],
+  ["Remuneration","1.ix.b. Board assures itself that director's compensation is structured and competitive so as to align the interests of the directors with the long-term interest of the organization;",[2,2,2,3,3,1,1,2,3,2],2.10],
+  ["Shareholders' Value","1.x.a. Board has successfully delivered value to shareholders;",[3,3,3,3,3,1,3,2,3,3],2.70],
+  ["Shareholders' Value","1.x.b. Board has adequately made the right recommendations to shareholders on the Bank's response to proposed transactions which would affect shareholders' positions and rights (where applicable);",[3,2,3,0,3,2,2,2,3,2],2.44],
+];
+
+// Category averages — taken directly from file
+const CAT_AVGS = {
+  "Strategies & Plan":    2.47,
+  "Performance Management": 2.30,
+  "Risk Management":      2.50,
+  "Leveraging Diversity": 2.73,
+  "Financial Reporting":  2.80,
+  "Policies":             2.65,
+  "HR Management":        2.23,
+  "Effectiveness":        2.00,
+  "Remuneration":         2.10,
+  "Shareholders' Value":  2.57,
+};
+
+// Committees — [name, ratings[10], avg_from_file]
+// cols: Rosario,Vincent,Miguel,Hermie,Mikka,Carlo,John,Clea,Joselita,HJ
+const COMMITTEES = [
+  ["Audit Committee",                   [0,0,3,3,0,0,3,3,3,0], 3.00],
+  ["Remuneration Committee",            [3,2,0,0,3,0,2,3,0,0], 2.60],
+  ["Sustainability Committee",          [3,2,0,0,3,2,2,0,0,2], 2.33],
+  ["Business Transformation Committee", [3,0,3,0,3,2,3,2,0,2], 2.57],
+  ["Operations Committee",              [2,0,0,0,0,2,2,0,0,2], 2.00],
+  ["Capital Structure Committee",       [0,2,0,0,0,2,2,2,3,0], 2.20],
+  ["Credit Committee",                  [2,3,0,0,3,0,0,0,3,2], 2.60],
+  ["Related Party Transaction Committee",[0,0,0,0,0,0,2,2,0,2],2.00],
+];
+
+// Meetings
+const MEET_IND = [
+  "i. That matters arranged and/or provided by the Corporate Secretary are timely, relevant, efficient and adequate. (This includes matters such as delivery of agenda/minutes and folders, schedules of meetings, quality of information provided, and meeting technologies.)",
+  "ii. That meetings encourage a high quality of debate with robust and probing discussions.",
+  "iii. That Management's responses to Board's request for papers, briefings and information are concise and provided in a timely manner.",
+];
+const MEET_R = [
+  [2,3,2,2,3,3,2,2,3,2],
+  [3,3,3,2,3,2,2,3,3,3],
+  [2,2,2,2,3,2,1,3,3,2],
+];
+
+// Comments
+const COMMENTS = [
+  "A board development program is needed to be done annually specifically covering corporate governance, risk management & succession planning & other skills to keep us upbeat with the current trends in banking.",
+  "Need more in depth understanding of the Board and management succession process. Need updated knowledge of new regulations & new development in banking technology.",
+  "No comment.",
+  "I suggest that there should be a define clear goal & objective, effective communication and diversity and expertise, also Board development program.",
+  "I would love to have a continued education focusing on Rural Banking to increase my knowledge as a director for me to contribute more in meetings & discussions.",
+  "I feel that I contribute a lot as a board member but that the biggest shortcoming that I have is time conflicts and over commitments. Mancom relies heavily on the board, but over the years it has been increasing in reliance, and I am having difficulty managing time & schedules.",
+  "No comment.",
+  "Same comment as last year. Suggest there should be a BOD Development Program in topics like Risk Management, Corp Gov, New Regulations, Techno advancement like AI and how each affect business transformation in areas like operational efficiency, customer service, risk mgt, data security, regulatory compliance and fraud detection.",
+  "No comment.",
+  "No comment.",
+];
+
+const BEFF_COMMENTS = [
+  "Trainings needed: 1. Board Governance Practices (Financial, Rural Banking, Time management) 2. Data & Technology driven analytics – AI 3. Strategic Management skills – decision making, Risk management 4. Corporate Planning & Succession Planning 5. Innovation & Creativity",
+  "Banking rules & regulations · Product Development · Marketing & Communications",
+  "No comment.",
+  "No comment.",
+  "No comment.",
+  "The board is very effective, almost to a fault. We oftentimes agenda operational matters which eats time and distracts us from spending more focus on strategy and big picture analysis. I look forward to strengthening ManCom to lessen the operational matters raised to our attention.",
+  "No comment.",
+  "Same comment as last year. Trainings needed: 1. Board Governance Practices 2. Strategic Risk Management 3. Technology, Data analysis, AI 4. Succession Planning, Professionalizing Top & Senior Management, Strategic recruitment & hiring.",
+  "Trainings & seminars on Corporate Governance for members of the Board will be a big help and hopefully we have scheduled these trainings within the year. As it is, I'm satisfied with the performance of the Board.",
+  "Improved efficiency and time management of Board and committee meetings. Improved process of strategic planning. Continued training in: 1. Board Governance Best Practices 2. Strategic Risk Management 3. Technology, Data Analytics and Impact of AI to the bank industry.",
+];
+
+// Suggested Trainings — from trainings sheet (exact)
+const TRAININGS = [
+  {name:"Board Governance Practices",          members:[0,1,2,3,4,5,6,7,8,9]},
+  {name:"AMLA",                                members:[0,1,2,3,4,5,6,7,8,9]},
+  {name:"Time Management & Meeting Efficiency",members:[0]},
+  {name:"Strategic Risk Management",           members:[7,9]},
+  {name:"Technology, Data & AI",               members:[0,7,9]},
+  {name:"Succession & Corporate Planning",     members:[0,7]},
+  {name:"Product Development / Marketing",     members:[1]},
+  {name:"Innovation & Creativity",             members:[0]},
+  {name:"Banking Rules & Regulations",         members:[1]},
+  {name:"Marketing & Communication",           members:[1]},
+  {name:"Strategic Hiring",                    members:[7]},
+];
+
+// ══════════════════════════════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════════════════════════════
+const avg = vals => { const v=vals.filter(x=>x>0); return v.length ? +(v.reduce((a,b)=>a+b,0)/v.length).toFixed(4) : 0; };
+const fmt = v => v.toFixed(2);
+const scoreColor = s => s>=2.70 ? 'var(--green)' : s>=2.00 ? 'var(--yellow)' : s>0 ? 'var(--red)' : 'var(--text4)';
+const scoreLabel = s => s>=2.70 ? 'Exemplary' : s>=2.00 ? 'Satisfactory' : s>0 ? 'Below Expectation' : 'N/A';
+const badgeCls   = s => s>=2.70 ? 'badge badge-ex' : s>=2.00 ? 'badge badge-sa' : s>0 ? 'badge badge-be' : 'badge badge-na';
+const rowCls     = s => s===0 ? '' : s<2 ? 'row-low' : s<2.70 ? 'row-mid' : 'row-high';
+const typeStyle  = t => t==='Independent'  ? {bg:'var(--green-bg)',color:'var(--green)'}
+                      : t==='Executive'    ? {bg:'#4f8ef722',     color:'var(--blue)'}
+                      :                     {bg:'var(--yellow-bg)',color:'var(--yellow)'};
+const gauge      = (s,max=3) => `<div class="gauge"><div class="gauge-fill" style="width:${(s/max*100).toFixed(1)}%;background:${scoreColor(s)};"></div></div>`;
+const NUMS_9     = ['i','ii','iii','iv','v','vi','vii','viii','ix'];
+const NUMS_14    = ['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv'];
+
+function memberScores(i){
+  const s1v=S1_R.map(r=>r[i]), s2v=S2_R.map(r=>r[i]);
+  const s1=avg(s1v), s2=avg(s2v);
+  const s3 = S3_R[i]!==undefined ? avg(S3_R[i]) : null;
+  const s4 = S4_R[i]!==undefined ? avg(S4_R[i]) : null;
+  // S5 (President's assessment) is for Committees & Meetings tab only — excluded from overall
+  const sects=[s1,s2,s3,s4].filter(x=>x!==null);
+  return {s1,s2,s3,s4,s5:null, s1v,s2v,
+          s3v:S3_R[i]||null, s4v:S4_R[i]||null, s5v:null,
+          overall:+(sects.reduce((a,b)=>a+b,0)/sects.length).toFixed(4)};
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// BOARD EFFECTIVENESS TAB
+// ══════════════════════════════════════════════════════════════════════════════
+function renderBoardTab(){
+  // Category cards
+  document.getElementById('cat-cards').innerHTML = Object.entries(CAT_AVGS).map(([cat,s])=>{
+    const c=scoreColor(s);
+    return `<div class="stat-card" style="border-color:${c}55;">
+      <div class="sc-cat">${cat}</div>
+      <div class="sc-score" style="color:${c};">${fmt(s)}</div>
+      <div class="sc-level" style="color:${c};">${scoreLabel(s)}</div>
+      ${gauge(s)}
+    </div>`;
+  }).join('');
+
+  // S1 table
+  document.getElementById('s1-rows').innerHTML = S1_IND.map((ind,ri)=>{
+    const a=avg(S1_R[ri]); const c=scoreColor(a);
+    return `<tr class="${rowCls(a)}">
+      <td class="ind-num">${NUMS_9[ri]}.</td>
+      <td>${ind}</td>
+      <td class="c"><span class="${badgeCls(a)}">${fmt(a)}</span></td>
+      <td class="c" style="color:${c};font-size:10px;">${scoreLabel(a)}</td>
+    </tr>`;
+  }).join('');
+
+  // S2 table
+  document.getElementById('s2-rows').innerHTML = S2_IND.map((ind,ri)=>{
+    const a=avg(S2_R[ri]); const c=scoreColor(a);
+    return `<tr class="${rowCls(a)}">
+      <td class="ind-num">${NUMS_14[ri]}.</td>
+      <td>${ind}</td>
+      <td class="c"><span class="${badgeCls(a)}">${fmt(a)}</span></td>
+      <td class="c" style="color:${c};font-size:10px;">${scoreLabel(a)}</td>
+    </tr>`;
+  }).join('');
+
+  // Strengths & improvements (from category avgs)
+  const entries=Object.entries(CAT_AVGS);
+  const strengths=entries.filter(([,s])=>s>=2.70).sort((a,b)=>b[1]-a[1]);
+  const improve=entries.filter(([,s])=>s>0&&s<=2.30).sort((a,b)=>a[1]-b[1]);
+  document.getElementById('strengths-list').innerHTML=strengths.map(([cat,s])=>
+    `<div class="insight-item"><span style="color:var(--green);font-weight:700;">${fmt(s)}</span>&nbsp;${cat}</div>`).join('');
+  document.getElementById('improve-list').innerHTML=improve.map(([cat,s])=>
+    `<div class="insight-item"><span style="color:var(--red);font-weight:700;">${fmt(s)}</span>&nbsp;${cat}</div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// INDIVIDUAL DIRECTORS TAB
+// ══════════════════════════════════════════════════════════════════════════════
+let selMember=0;
+
+function renderPills(){
+  document.getElementById('member-pills').innerHTML=MEMBERS.map((m,i)=>{
+    const sc=memberScores(i); const c=scoreColor(sc.overall);
+    return `<button class="mpill ${selMember===i?'active':''}" onclick="selMember=${i};renderPills();renderMemberDetail();">
+      <div class="mpill-name">${m.name}</div>
+      <div class="mpill-role">${m.role}</div>
+      <div class="mpill-score" style="color:${c};">${fmt(sc.overall)} &nbsp;·&nbsp; ${scoreLabel(sc.overall)}</div>
+    </button>`;
+  }).join('');
+}
+
+function buildSectionTable(inds, ratingsOrGrid, memberIdx, isFlat, label, subtitle=''){
+  const getVal=ri => isFlat ? ratingsOrGrid[ri] : ratingsOrGrid[ri][memberIdx];
+  const nums = inds.length<=9 ? NUMS_9 : NUMS_14;
+  const vals = inds.map((_,ri)=>getVal(ri)).filter(v=>v&&v>0);
+  const sAvg = vals.length ? +(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(4) : 0;
+  const col  = scoreColor(sAvg);
+  const rows = inds.map((ind,ri)=>{
+    const v=getVal(ri); const empty=!v||v===0;
+    return `<tr class="${!empty?rowCls(v):''}">
+      <td class="ind-num">${nums[ri]}.</td>
+      <td>${ind}</td>
+      <td class="c">${empty?`<span class="badge badge-na">N/A</span>`:`<span class="${badgeCls(v)}">${v}</span>`}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="card" style="border-color:${col}44;margin-bottom:10px;">
+    <div class="card-head">
+      <div class="card-head-left">
+        <div class="card-head-title">${label}</div>
+        ${subtitle?`<div class="card-head-sub">${subtitle}</div>`:''}
+      </div>
+      <span class="${badgeCls(sAvg)}">${fmt(sAvg)} &nbsp;·&nbsp; ${scoreLabel(sAvg)}</span>
+    </div>
+    <div class="card-body">
+      <div style="font-size:10px;color:var(--text5);margin-bottom:6px;">
+        Sum: <strong style="color:var(--text1);">${vals.reduce((a,b)=>a+b,0)}</strong>
+        &nbsp;÷&nbsp; <strong style="color:var(--text1);">${vals.length} items</strong>
+        &nbsp;=&nbsp; <strong style="color:${col};">${fmt(sAvg)}</strong>
+      </div>
+      ${gauge(sAvg)}
+      <table class="data-table" style="margin-top:10px;">
+        <thead><tr><th class="ind-num">#</th><th>Indicator (exact from file)</th><th class="c" style="width:70px;">Rating</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tr class="row-total">
+          <td></td>
+          <td>Total (non-blank)</td>
+          <td class="c">${vals.reduce((a,b)=>a+b,0)} ÷ ${vals.length} = <span style="color:${col};">${fmt(sAvg)}</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderMemberDetail(){
+  const i=selMember; const m=MEMBERS[i]; const sc=memberScores(i);
+  const ts=typeStyle(m.type); const c=scoreColor(sc.overall);
+
+  // Computation box
+  const sects=[];
+  sects.push({id:'S1',label:'Section 1',val:sc.s1});
+  sects.push({id:'S2',label:'Section 2',val:sc.s2});
+  if(sc.s3!==null) sects.push({id:'S3',label:'Section 3',val:sc.s3});
+  if(sc.s4!==null) sects.push({id:'S4',label:'Section 4',val:sc.s4});
+
+  const partsHtml=sects.map((s,idx)=>`
+    ${idx>0?`<div class="comp-op">+</div>`:''}
+    <div class="comp-part">
+      <div class="comp-part-label">${s.label}</div>
+      <div class="comp-part-val" style="color:${scoreColor(s.val)};">${fmt(s.val)}</div>
+    </div>`).join('');
+
+  const trainings=TRAININGS.filter(t=>t.members.includes(i));
+
+  let html=`
+    <div class="member-hdr" style="border-color:${c}44;">
+      <div>
+        <div class="mhdr-name">${m.name}</div>
+        <div class="mhdr-meta">
+          ${m.role}
+          <span class="type-tag" style="background:${ts.bg};color:${ts.color};">${m.type}</span>
+        </div>
+      </div>
+      <div class="mhdr-score">
+        <div class="mhdr-num" style="color:${c};">${fmt(sc.overall)}</div>
+        <div class="mhdr-level" style="color:${c};">${scoreLabel(sc.overall)}</div>
+      </div>
+    </div>
+
+    <div class="comp-box">
+      <div class="comp-title">Overall Score Computation</div>
+      <div class="comp-parts">
+        ${partsHtml}
+        <div class="comp-op">÷ ${sects.length} =</div>
+        <div class="comp-result" style="border:1px solid ${c}44;">
+          <div class="comp-result-label">Overall</div>
+          <div class="comp-result-val" style="color:${c};">${fmt(sc.overall)}</div>
+        </div>
+      </div>
+      ${gauge(sc.overall)}
+    </div>`;
+
+  html+=buildSectionTable(S1_IND,S1_R,i,false,"Section 1 – Statement of Roles, Duties and Responsibilities of a Director","9 indicators · applies to all directors");
+  html+=buildSectionTable(S2_IND,S2_R,i,false,"Section 2 – Contribution to Interaction & Quality of Input","14 indicators · applies to all directors");
+  if(sc.s3!==null) html+=buildSectionTable(S3_IND,S3_R[i],null,true,"Section 3 – Independent Director Evaluation","2 indicators · Independent Directors only");
+  if(sc.s4!==null) html+=buildSectionTable(S4_IND,S4_R[i],null,true,"Section 4 – Chairman Evaluation","7 indicators · Chairman only");
+  // S5 shown only in Committees & Meetings tab — removed from individual director breakdown
+
+  html+=`
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-head"><div class="card-head-title">Comments</div></div>
+      <div class="card-body" style="font-size:12px;color:var(--text3);line-height:1.7;font-style:italic;">"${COMMENTS[i]}"</div>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-head"><div class="card-head-title">Board Effectiveness – Comments & Recommendations</div></div>
+      <div class="card-body" style="font-size:12px;color:var(--text3);line-height:1.7;font-style:italic;">"${BEFF_COMMENTS[i]}"</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-head-title">Suggested Trainings</div></div>
+      <div class="card-body">
+        ${trainings.length
+          ? trainings.map(t=>`<span class="t-tag">${t.name}</span>`).join('')
+          : `<span style="font-size:11px;color:var(--text5);">None listed.</span>`}
+      </div>
+    </div>`;
+
+  document.getElementById('member-detail').innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// COMMITTEES & MEETINGS TAB
+// ══════════════════════════════════════════════════════════════════════════════
+function renderCommitteesTab(){
+  // Committee rows
+  document.getElementById('comm-rows').innerHTML=COMMITTEES.map(([name,ratings,a])=>{
+    const c=scoreColor(a);
+    const raters=ratings.map((v,i)=>v>0?MEMBERS[i].name:'').filter(Boolean);
+    return `<tr class="${rowCls(a)}">
+      <td></td>
+      <td style="color:var(--text2);font-weight:500;">${name}</td>
+      <td class="c"><span class="${badgeCls(a)}">${fmt(a)}</span></td>
+      <td class="c" style="color:${c};font-size:10px;">${scoreLabel(a)}</td>
+      <td style="font-size:10px;color:var(--text5);">${raters.join(', ')}</td>
+    </tr>`;
+  }).join('');
+
+  // Matrix
+  const shortNames=['Rosario','Vincent','Miguel','Hermie','Mikka','Carlo','John','Clea','Joselita','HJ Perlas'];
+  document.getElementById('comm-matrix').innerHTML=MEMBERS.map((m,mi)=>{
+    const cells=COMMITTEES.map(([,ratings])=>{
+      const v=ratings[mi];
+      return `<td class="c">${v>0?`<span class="${badgeCls(v)}">${v}</span>`:`<span style="color:var(--text5);">—</span>`}</td>`;
+    }).join('');
+    const ts=typeStyle(m.type);
+    return `<tr>
+      <td style="color:var(--text2);font-weight:500;white-space:nowrap;">
+        ${m.name}
+        <span class="type-tag" style="background:${ts.bg};color:${ts.color};margin-left:4px;">${m.type}</span>
+      </td>
+      ${cells}
+    </tr>`;
+  }).join('');
+
+  // Meetings
+  document.getElementById('meet-rows').innerHTML=MEET_IND.map((ind,ri)=>{
+    const a=avg(MEET_R[ri]); const c=scoreColor(a);
+    return `<tr class="${rowCls(a)}">
+      <td class="ind-num">${NUMS_9[ri]}.</td>
+      <td>${ind}</td>
+      <td class="c"><span class="${badgeCls(a)}">${fmt(a)}</span></td>
+      <td class="c" style="color:${c};font-size:10px;">${scoreLabel(a)}</td>
+    </tr>`;
+  }).join('');
+
+  // President section
+  document.getElementById('pres-rows').innerHTML=S5_IND.map((ind,ri)=>{
+    const v=S5_R[0][ri]; const c=scoreColor(v);
+    return `<tr class="${rowCls(v)}">
+      <td class="ind-num">${NUMS_9[ri]}.</td>
+      <td>${ind}</td>
+      <td class="c"><span class="${badgeCls(v)}">${v}</span></td>
+      <td class="c" style="color:${c};font-size:10px;">${scoreLabel(v)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TRAINING TAB
+// ══════════════════════════════════════════════════════════════════════════════
+function renderTrainingTab(){
+  const total=MEMBERS.length;
+  document.getElementById('training-summary').innerHTML=TRAININGS.map((t,idx)=>{
+    const names=t.members.map(i=>MEMBERS[i].name).join(', ');
+    const pct=Math.round(t.members.length/total*100);
+    const cls=t.members.length>=8?'badge-ex':t.members.length>=4?'badge-sa':'badge-be';
+    return `<tr>
+      <td style="color:var(--text5);">${idx+1}</td>
+      <td style="color:var(--text1);font-weight:600;">${t.name}</td>
+      <td class="c"><span class="badge ${cls}">${t.members.length} / ${total}</span></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="progress-wrap" style="flex:1;">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+          <span style="font-size:10px;color:var(--text5);width:28px;">${pct}%</span>
+        </div>
+      </td>
+      <td style="font-size:10px;color:var(--text5);">${names}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('training-per-member').innerHTML=MEMBERS.map((m,i)=>{
+    const ts=typeStyle(m.type);
+    const attended=TRAININGS.filter(t=>t.members.includes(i));
+    const sc=memberScores(i); const c=scoreColor(sc.overall);
+    return `<div class="card" style="margin-bottom:8px;">
+      <div class="card-head">
+        <div class="card-head-left">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12px;font-weight:700;color:var(--text1);">${m.name}</span>
+            <span class="type-tag" style="background:${ts.bg};color:${ts.color};">${m.type}</span>
+            <span style="font-size:10px;color:var(--text5);">${m.role}</span>
+          </div>
+          <div style="font-size:10px;color:${c};margin-top:2px;">Overall: ${fmt(sc.overall)} · ${scoreLabel(sc.overall)}</div>
+        </div>
+        <span class="badge badge-sa">${attended.length} training${attended.length!==1?'s':''}</span>
+      </div>
+      <div class="card-body" style="display:flex;flex-wrap:wrap;gap:4px;">
+        ${attended.map(t=>`<span class="t-tag">${t.name}</span>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SUMMARY TAB
+// ══════════════════════════════════════════════════════════════════════════════
+function renderSummaryTab(){
+  // Category cards
+  document.getElementById('sum-cat-cards').innerHTML=Object.entries(CAT_AVGS).map(([cat,s])=>{
+    const c=scoreColor(s);
+    return `<div style="background:var(--bg1);border:1px solid ${c}33;border-radius:8px;padding:8px 12px;">
+      <div style="font-size:9px;color:var(--blue);font-weight:700;">${cat}</div>
+      <div style="font-size:16px;font-weight:800;color:${c};margin-top:2px;">${fmt(s)}</div>
+      <div style="font-size:9px;color:${c};">${scoreLabel(s)}</div>
+    </div>`;
+  }).join('');
+
+  // Member cards
+  document.getElementById('sum-members').innerHTML=MEMBERS.map((m,i)=>{
+    const sc=memberScores(i); const c=scoreColor(sc.overall); const ts=typeStyle(m.type);
+    const sects=[];
+    sects.push({id:'S1',dim:'Roles & Duties',val:sc.s1});
+    sects.push({id:'S2',dim:'Contribution',val:sc.s2});
+    if(sc.s3!==null) sects.push({id:'S3',dim:'Ind. Director',val:sc.s3});
+    if(sc.s4!==null) sects.push({id:'S4',dim:'Chairman',val:sc.s4});
+    const trainings=TRAININGS.filter(t=>t.members.includes(i));
+    return `<div class="sm-card" style="border-color:${c}44;">
+      <div class="sm-head">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:13px;font-weight:700;color:var(--text1);">${m.name}</span>
+          <span class="type-tag" style="background:${ts.bg};color:${ts.color};">${m.type}</span>
+          <span style="font-size:10px;color:var(--text5);">${m.role}</span>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:19px;font-weight:900;color:${c};">${fmt(sc.overall)}</span>
+          <span style="font-size:10px;color:${c};margin-left:6px;">${scoreLabel(sc.overall)}</span>
+        </div>
+      </div>
+      <div class="sm-body">
+        ${gauge(sc.overall)}
+        <div class="sm-scores">
+          ${sects.map(s=>{const sc2=scoreColor(s.val);return`<div class="sm-score-box" style="border-color:${sc2}33;">
+            <div class="sm-score-id">${s.id}</div>
+            <div class="sm-score-dim">${s.dim}</div>
+            <div class="sm-score-val" style="color:${sc2};">${fmt(s.val)}</div>
+          </div>`;}).join('')}
+        </div>
+        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:3px;">
+          ${trainings.map(t=>`<span class="t-tag">${t.name}</span>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Comments table
+  document.getElementById('sum-comments').innerHTML=MEMBERS.map((m,i)=>`
+    <tr>
+      <td style="color:var(--text1);font-weight:600;white-space:nowrap;vertical-align:top;">${m.name}</td>
+      <td style="font-size:11px;font-style:italic;color:var(--text4);">"${COMMENTS[i]}"</td>
+      <td style="font-size:11px;font-style:italic;color:var(--text4);">"${BEFF_COMMENTS[i]}"</td>
+    </tr>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TAB SWITCHER
+// ══════════════════════════════════════════════════════════════════════════════
+const TABS=['board','members','committees','training','summary'];
+function showTab(name){
+  TABS.forEach(t=>{document.getElementById('tab-'+t).style.display=t===name?'':'none';});
+  document.querySelectorAll('.tab').forEach((el,i)=>{el.classList.toggle('active',TABS[i]===name);});
+  if(name==='members'){renderPills();renderMemberDetail();}
+  if(name==='committees')renderCommitteesTab();
+  if(name==='training')renderTrainingTab();
+  if(name==='summary')renderSummaryTab();
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════════════════════
+renderBoardTab();
+</script>
+</body>
+</html>
